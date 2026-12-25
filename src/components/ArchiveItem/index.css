@@ -1,0 +1,56 @@
+/* ArchiveItem 归档项样式 */
+.archive-item {
+  padding: 4px 0 8px;
+}
+
+.archive-item-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.archive-item-title {
+  font-size: 15.5px;
+  font-weight: 600;
+  color: var(--text-primary);
+  transition: color 0.2s ease;
+}
+
+.archive-item-title:hover {
+  color: #6366f1;
+}
+
+.archive-item-time {
+  font-size: 12px;
+  color: var(--text-tertiary);
+  white-space: nowrap;
+}
+
+.archive-item-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--text-tertiary);
+}
+
+.archive-item-meta .ant-tag {
+  margin-inline-end: 0;
+}
+
+.archive-item-tag {
+  background: var(--tag-bg) !important;
+  color: var(--text-secondary) !important;
+}
+
+.archive-item-author {
+  margin-left: 4px;
+}
+
+.archive-item-read {
+  margin-left: 8px;
+}

@@ -1,0 +1,49 @@
+/* RichTextEditor 富文本编辑器样式 */
+.rte {
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  background: var(--card-bg);
+  overflow: hidden;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.rte:focus-within {
+  border-color: #6366f1;
+  box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.15);
+}
+
+.rte-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 10px;
+  background: var(--tag-bg);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.rte-toolbar .ant-btn {
+  color: var(--text-secondary);
+}
+
+.rte-toolbar .ant-btn:hover {
+  color: #6366f1 !important;
+  background: rgba(99, 102, 241, 0.1) !important;
+}
+
+.rte-content {
+  min-height: 300px;
+  max-height: 560px;
+  overflow-y: auto;
+  padding: 16px 18px;
+  outline: none;
+  font-size: 15px;
+  line-height: 1.85;
+  color: var(--text-primary);
+}
+
+.rte-content:empty::before {
+  content: attr(data-placeholder);
+  color: var(--text-tertiary);
+  pointer-events: none;
+}

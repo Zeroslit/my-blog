@@ -1,0 +1,183 @@
+/* Auth 登录/注册页面样式 */
+.auth-page {
+  min-height: calc(100vh - 64px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 24px;
+  background: var(--auth-bg);
+}
+
+.auth-wrap {
+  display: flex;
+  width: 100%;
+  max-width: 940px;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(30, 41, 59, 0.16);
+  background: var(--card-bg);
+}
+
+/* 左侧介绍 */
+.auth-side {
+  position: relative;
+  flex: 0 0 42%;
+  padding: 48px 40px;
+  color: #fff;
+  background: linear-gradient(150deg, #4f46e5 0%, #7c3aed 55%, #9333ea 100%);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.auth-side-logo {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  font-weight: 800;
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  margin-bottom: 24px;
+  position: relative;
+  z-index: 1;
+}
+
+.auth-side h2 {
+  margin: 0 0 12px;
+  font-size: 26px;
+  font-weight: 800;
+  color: #fff;
+  position: relative;
+  z-index: 1;
+}
+
+.auth-side-desc {
+  margin: 0 0 28px;
+  line-height: 1.9;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.86);
+  position: relative;
+  z-index: 1;
+}
+
+.auth-features {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  position: relative;
+  z-index: 1;
+}
+
+.auth-features li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.auth-features .anticon {
+  font-size: 16px;
+  opacity: 0.9;
+}
+
+.auth-side-circle {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  pointer-events: none;
+}
+
+.circle-1 {
+  width: 240px;
+  height: 240px;
+  top: -90px;
+  right: -90px;
+}
+
+.circle-2 {
+  width: 180px;
+  height: 180px;
+  bottom: -80px;
+  left: -60px;
+}
+
+/* 右侧卡片 */
+.auth-card {
+  flex: 1;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 20px 28px 12px;
+}
+
+.auth-card .ant-tabs-nav {
+  margin-bottom: 24px;
+}
+
+.auth-card .ant-tabs-tab {
+  font-size: 16px;
+  font-weight: 600;
+  padding: 8px 16px;
+}
+
+.auth-remember {
+  margin-bottom: 16px;
+}
+
+.demo-accounts {
+  font-size: 13px;
+  line-height: 2;
+}
+
+.demo-accounts code {
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: rgba(99, 102, 241, 0.12);
+  color: #6366f1;
+  font-weight: 600;
+}
+
+.demo-note {
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--text-tertiary);
+}
+
+.register-tip {
+  text-align: center;
+  font-size: 12px;
+  color: var(--text-tertiary);
+}
+
+.auth-divider {
+  font-size: 12px !important;
+  color: var(--text-tertiary) !important;
+  margin: 8px 0 0 !important;
+}
+
+/* 响应式：窄屏隐藏左侧介绍 */
+@media (max-width: 860px) {
+  .auth-side {
+    display: none;
+  }
+
+  .auth-wrap {
+    max-width: 480px;
+  }
+
+  .auth-card {
+    padding: 12px 16px 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  .auth-page {
+    padding: 20px 12px;
+  }
+}

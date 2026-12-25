@@ -1,0 +1,335 @@
+/* Archive 归档页面样式 */
+.archive-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 28px 24px 0;
+}
+
+/* 顶部横幅 */
+.archive-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding: 28px 32px;
+  border-radius: 18px;
+  color: #fff;
+  background: linear-gradient(120deg, #4f46e5 0%, #6366f1 45%, #0ea5e9 100%);
+  box-shadow: 0 16px 40px rgba(79, 70, 229, 0.25);
+  position: relative;
+  overflow: hidden;
+}
+
+.archive-hero::after {
+  content: '';
+  position: absolute;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  right: -70px;
+  top: -110px;
+  pointer-events: none;
+}
+
+.archive-hero-title {
+  margin: 0 0 8px;
+  font-size: 26px;
+  font-weight: 800;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.archive-hero-desc {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.8;
+  color: rgba(255, 255, 255, 0.88);
+  max-width: 620px;
+}
+
+.archive-hero-count {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  position: relative;
+  z-index: 1;
+  white-space: nowrap;
+}
+
+.archive-hero-num {
+  font-size: 44px;
+  font-weight: 800;
+  line-height: 1.1;
+  color: #fff;
+}
+
+.archive-hero-unit {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* 统计卡片 */
+.archive-stats {
+  margin-top: 20px;
+}
+
+.archive-stat-card {
+  border-radius: 14px !important;
+  height: 100%;
+}
+
+.archive-stat-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.archive-stat-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.archive-stat-label {
+  font-size: 13.5px;
+  color: var(--text-secondary);
+}
+
+.archive-stat-value {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1.2;
+}
+
+.archive-stat-suffix {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-tertiary);
+  margin-left: 4px;
+}
+
+.archive-stat-extra {
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--text-tertiary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 图表 */
+.archive-charts {
+  margin-top: 16px;
+}
+
+.archive-chart-card {
+  border-radius: 14px !important;
+  height: 100%;
+}
+
+.archive-card-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-primary);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.archive-card-title .anticon {
+  color: #6366f1;
+}
+
+/* 时间线卡片 */
+.archive-timeline-card {
+  margin-top: 16px;
+  border-radius: 14px !important;
+}
+
+.archive-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.archive-toolbar-title {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.archive-toolbar-count {
+  font-size: 12.5px;
+  color: var(--text-tertiary);
+}
+
+.archive-filters {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.archive-search {
+  width: 260px;
+}
+
+.archive-category-select {
+  width: 140px;
+}
+
+.archive-collapse {
+  background: transparent !important;
+  border: none !important;
+}
+
+.archive-collapse .ant-collapse-item {
+  border-radius: 12px !important;
+  border: 1px solid var(--border-color) !important;
+  margin-bottom: 14px;
+  overflow: hidden;
+  background: var(--card-bg);
+}
+
+.archive-collapse .ant-collapse-header {
+  padding: 14px 18px !important;
+  align-items: center !important;
+}
+
+.archive-collapse .ant-collapse-content {
+  border-top: 1px solid var(--border-color) !important;
+  background: transparent !important;
+}
+
+.archive-year-label {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.archive-year-num {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: 0.5px;
+}
+
+.archive-year-unit {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.archive-year-count {
+  margin-left: 10px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #6366f1;
+  background: rgba(99, 102, 241, 0.12);
+}
+
+.archive-year-body {
+  padding: 4px 4px 0;
+}
+
+.archive-month {
+  margin-bottom: 6px;
+}
+
+.archive-month-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.archive-month-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-secondary);
+  letter-spacing: 0.3px;
+}
+
+.archive-month-count {
+  font-size: 12px;
+  color: var(--text-tertiary);
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--tag-bg);
+}
+
+.archive-timeline {
+  padding-left: 4px;
+  margin-bottom: 4px;
+}
+
+.archive-timeline .ant-timeline-item {
+  padding-bottom: 16px;
+}
+
+.archive-empty {
+  padding: 32px 0;
+}
+
+/* 响应式 */
+@media (max-width: 767px) {
+  .archive-container {
+    padding: 16px 14px 0;
+  }
+
+  .archive-hero {
+    padding: 22px 20px;
+  }
+
+  .archive-hero-title {
+    font-size: 21px;
+  }
+
+  .archive-hero-count {
+    align-items: flex-start;
+    flex-direction: row;
+    align-items: baseline;
+    gap: 8px;
+  }
+
+  .archive-hero-num {
+    font-size: 32px;
+  }
+
+  .archive-toolbar {
+    align-items: stretch;
+  }
+
+  .archive-filters {
+    width: 100%;
+  }
+
+  .archive-search {
+    flex: 1;
+    width: auto;
+    min-width: 0;
+  }
+
+  .archive-category-select {
+    width: 120px;
+    flex-shrink: 0;
+  }
+
+  .archive-year-num {
+    font-size: 19px;
+  }
+}
