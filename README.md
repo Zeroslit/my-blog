@@ -2,6 +2,8 @@
 
 一个基于 **React 19 + Ant Design 5** 的个人博客单页应用（SPA），采用纯前端 + Mock 数据的方式实现，不依赖后端服务。系统模拟了真实博客的核心业务流程：注册、登录，浏览、搜索、筛选文章，查看文章详情；登录后可以发布、编辑、删除自己的文章，查看按年 / 月归档的文章时间线与统计图表，并在个人中心查看和修改个人资料。所有数据通过 `localStorage` 持久化，刷新页面后不会丢失。
 
+> 在线演示：<https://zeroslit.github.io/my-blog/>（由 GitHub Actions 自动构建并发布到 GitHub Pages）
+
 ## 功能特性
 
 - **用户认证**：登录、注册（Ant Design `Form` 规则校验）、退出登录；演示账号一键填入；「记住我」在 `localStorage` / `sessionStorage` 之间切换
@@ -60,11 +62,29 @@ npm run build
 
 构建完成后，静态文件输出在 `build/` 目录。
 
+### GitHub Pages 自动部署
+
+仓库已配置 GitHub Actions 工作流 `.github/workflows/deploy.yml`：每次推送到 `main` 分支（或在 Actions 页面手动触发）时自动执行：
+
+1. `npm ci --legacy-peer-deps` 安装依赖
+2. `npm run build` 构建（同时触发 `postbuild` 脚本）
+3. 把 `build/` 作为 Pages 制品上传并发布
+
+访问地址：<https://zeroslit.github.io/my-blog/>
+
+针对 GitHub Pages 的三处适配：
+
+- **子路径前缀**：站点地址带 `/my-blog/` 前缀，`.env.production` 中设置 `PUBLIC_URL=/my-blog`（仅生产构建生效，不影响本地 `npm start`），`src/App.js` 中 `BrowserRouter` 的 `basename` 也取自 `PUBLIC_URL`，路由跳转与静态资源路径都能正确拼接
+- **SPA 路由回退**：GitHub Pages 没有服务端重写规则，`scripts/postbuild.js` 在构建后把 `build/index.html` 复制为 `build/404.html`，直接访问或刷新 `/post/:id`、`/archive` 等深层地址时仍由前端路由接管
+- **构建环境**：工作流使用 Node.js 20，并设置 `CI: false`，避免 CRA 把 ESLint 警告当成构建错误
+
+其他平台的部署说明：
+
 项目使用 `BrowserRouter`（History 路由），部署到静态托管平台时需要配置「所有路径回退到 `index.html`」：
 
 - **Vercel / Netlify**：导入 Git 仓库，Build Command 填 `npm run build`，Output Directory 填 `build`，平台默认支持 SPA 回退；Netlify 也可以添加 `public/_redirects` 文件，内容为 `/* /index.html 200`。
 - **Nginx**：在 `server` 块中配置 `try_files $uri $uri/ /index.html;`。
-- **GitHub Pages**：需要额外的 404 回退方案，或将路由改为 `HashRouter`。
+- **GitHub Pages（本项目已采用）**：见上方「GitHub Pages 自动部署」。
 
 ## 项目结构
 
@@ -103,6 +123,11 @@ myapp/
 │   ├── App.css                 # 全局变量、布局、动画、文章排版
 │   ├── index.js                # 入口
 │   └── index.css               # 基础样式
+├── scripts/
+│   └── postbuild.js            # 构建后把 build/index.html 复制为 404.html（GitHub Pages 路由回退）
+├── .github/workflows/
+│   └── deploy.yml              # GitHub Actions：构建并发布到 GitHub Pages
+├── .env.production             # 生产构建的 PUBLIC_URL=/my-blog
 ├── package.json
 └── README.md
 ```

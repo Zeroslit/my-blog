@@ -120,6 +120,11 @@ const AppRoutes = () => (
 );
 
 // ---------- 5. 主题配置 + 全局 Provider ----------
+// 路由 basename：本地开发时 PUBLIC_URL 为空，basename 取 "/"；
+// 部署到子路径（如 GitHub Pages 的 https://<user>.github.io/my-blog/）时，
+// 构建产物里的 PUBLIC_URL 为 "/my-blog"，basename 与之保持一致，路由才能正确匹配。
+const ROUTER_BASENAME = (process.env.PUBLIC_URL || '/').replace(/\/+$/, '') || '/';
+
 const ThemedApp = () => {
   const { isDark } = useTheme();
 
@@ -152,7 +157,7 @@ const ThemedApp = () => {
       <AntdApp>
         <AuthProvider>
           <PostsProvider>
-            <BrowserRouter>
+            <BrowserRouter basename={ROUTER_BASENAME}>
               <ScrollToTop />
               <AppRoutes />
             </BrowserRouter>
